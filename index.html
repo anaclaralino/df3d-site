@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DF3D — Peças 3D e airsoft sob medida | Fortaleza</title>
+  <meta name="description" content="DF3D: impressão 3D e modelagem em Fortaleza. Peças sob medida e pronta entrega, com linha especial de peças e acessórios para airsoft. Orçamento pelo WhatsApp.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="canonical" href="https://seusite.com.br/">
+  <meta property="og:title" content="DF3D — Peças 3D e airsoft sob medida">
+  <meta property="og:description" content="Impressão 3D e modelagem: peças sob medida, pronta entrega e peças para airsoft.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/og.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#06070b">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LocalBusiness","name":"DF3D","description":"Peças impressas em 3D sob medida, peças para airsoft, modelagem e pronta entrega","address":{"@type":"PostalAddress","addressLocality":"Fortaleza","addressRegion":"CE","addressCountry":"BR"}}
+  </script>
+</head>
+<body>
+  <p class="aviso-topo" id="aviso-topo" role="status" hidden></p>
+
+  <header class="navbar" id="navbar">
+    <div class="container navbar__conteudo">
+      <a href="#inicio" class="logo" aria-label="DF3D — início"><span class="logo__texto">DF<b>3D</b></span></a>
+      <nav class="menu" id="menu" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <div class="menu__grupo" id="menu-catalogo">
+          <button type="button" class="menu__gatilho" id="gatilho-catalogo" aria-expanded="false" aria-haspopup="true" aria-controls="submenu-catalogo">Catálogo <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="submenu" id="submenu-catalogo">
+            <div class="submenu__cats" id="submenu-cats"></div>
+            <button type="button" class="submenu__tudo" data-cat="">✦ Ver tudo →</button>
+          </div>
+        </div>
+        <a href="#materiais">Materiais</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#orcamento" class="menu__destaque">Orçamento</a>
+      </nav>
+      <div class="navbar__acoes">
+        <button class="carrinho-botao" id="abrir-carrinho" aria-label="Abrir carrinho" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7zM9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="carrinho-botao__contador" id="contador-carrinho">0</span>
+        </button>
+        <button class="hamburguer" id="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero__fundo" aria-hidden="true"></div>
+      <div class="container hero__conteudo">
+        <div class="hero__texto">
+          <span class="selo-topo"><i></i> Impressão 3D · Airsoft · Modelagem</span>
+          <h1 class="hero__titulo"><span>Sua ideia</span><em>impressa em 3D</em></h1>
+          <p class="hero__subtitulo">Peças <b>sob medida</b>, <b>pronta entrega</b> e uma linha para <b>airsoft</b>. A gente modela, imprime e acerta o encaixe com você.</p>
+          <div class="hero__acoes">
+            <a href="#orcamento" class="botao botao--primario">Pedir orçamento</a>
+            <a href="#catalogo" class="botao botao--contorno">Ver catálogo</a>
+          </div>
+          <ul class="hero__chips" aria-label="Diferenciais">
+            <li><b>01</b> Medida exata</li><li><b>02</b> PETG · ABS · TPU</li><li><b>03</b> Pronta entrega</li>
+          </ul>
+        </div>
+        <div class="hero__visual">
+          <figure class="sim" aria-label="Simulação de uma impressora 3D imprimindo a logo da DF3D">
+            <div class="sim__tela">
+              <div class="sim__selo"><i class="sim__ponto"></i><span id="sim-estado">Imprimindo: logo DF3D</span></div>
+              <canvas id="sim-canvas" width="520" height="560" role="img" aria-label="Impressora 3D desenhando a logo da DF3D camada por camada"></canvas>
+            </div>
+            <div class="sim__painel">
+              <div class="sim__metricas">
+                <div><small>Bico</small><b id="sim-bico">220°C</b></div>
+                <div><small>Mesa</small><b>60°C</b></div>
+                <div><small>Camada</small><b id="sim-camada">1/12</b></div>
+                <div><small>Cor</small><b id="sim-cor">Vermelho</b></div>
+              </div>
+              <div class="sim__progresso" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progresso da impressão"><i id="sim-barra"></i><span id="sim-pct">0%</span></div>
+              <div class="sim__controles">
+                <div class="sim__velocidades" role="group" aria-label="Velocidade da impressão">
+                  <button type="button" data-vel="1" class="ativo">Normal</button>
+                  <button type="button" data-vel="2.5">Sport</button>
+                  <button type="button" data-vel="5">Turbo</button>
+                </div>
+                <button type="button" class="sim__refazer" id="sim-refazer">↻ Reiniciar</button>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+      <div class="onda onda--solta" aria-hidden="true"><i></i><i></i><i></i>
+        <div class="barco"><svg class="barquinho" viewBox="0 0 120 84" width="104" aria-hidden="true">
+          <defs>
+            <pattern id="camadas-laranja" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="3" fill="#ff8a1f"/><rect y="2" width="4" height="1" fill="#d96a0a"/></pattern>
+            <pattern id="camadas-vermelho" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="3" fill="#ff1f3d"/><rect y="2" width="4" height="1" fill="#c4122c"/></pattern>
+          </defs>
+          <path d="M4 40H116L100 68Q98 72 92 72H28Q22 72 20 68Z" fill="url(#camadas-laranja)"/>
+          <rect x="38" y="20" width="38" height="20" fill="url(#camadas-vermelho)"/>
+          <rect x="34" y="14" width="46" height="7" fill="url(#camadas-laranja)"/>
+          <rect x="84" y="6" width="11" height="34" fill="url(#camadas-vermelho)"/>
+          <rect x="82" y="2" width="15" height="6" fill="#10121a"/>
+          <circle cx="57" cy="30" r="5" fill="#2f7bff"/>
+          <rect x="4" y="38" width="112" height="3" fill="#10121a" opacity=".35"/>
+        </svg>
+        </div></div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__trilha">
+        <span>PEÇAS 3D</span><i>◆</i><span>AIRSOFT</span><i>◆</i><span>ACESSÓRIOS</span><i>◆</i><span>ADAPTADORES</span><i>◆</i><span>SOB MEDIDA</span><i>◆</i><span>CUSTOMIZAÇÃO</span><i>◆</i>
+        <span>PEÇAS 3D</span><i>◆</i><span>AIRSOFT</span><i>◆</i><span>ACESSÓRIOS</span><i>◆</i><span>ADAPTADORES</span><i>◆</i><span>SOB MEDIDA</span><i>◆</i><span>CUSTOMIZAÇÃO</span><i>◆</i>
+      </div>
+    </div>
+
+    <section class="numeros" aria-label="Resumo">
+      <div class="container numeros__grade">
+        <div class="numero reveal"><strong>FDM</strong><span>Impressão 3D de peças funcionais</span></div>
+        <div class="numero reveal"><strong>4</strong><span>Materiais: PLA+, PETG, TPU e ABS/ASA</span></div>
+        <div class="numero reveal"><strong>2</strong><span>Jeitos de comprar: pronta entrega ou sob medida</span></div>
+        <div class="numero reveal"><strong>1:1</strong><span>Atendimento direto pelo WhatsApp</span></div>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="servicos">
+      <div class="container">
+        <header class="secao__cabecalho"><span class="secao__rotulo">01 · O que fazemos</span><h2 class="secao__titulo">O que a DF3D faz</h2><p class="secao__texto">Peças 3D sob medida para o que você precisar, e uma linha especial para quem joga airsoft.</p></header>
+        <div class="bento">
+<article class="cartao chanfro servico reveal"><span class="servico__num">01</span><span class="servico__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9h18v6H3zM6 9V6M10 9V6M14 9V6M18 9V6"/></svg></span><h3>Airsoft: trilhos e acessórios</h3><p>Trilhos, adaptadores de mira e lanterna, mounts e acessórios táticos para a sua réplica.</p></article>
+<article class="cartao chanfro servico reveal"><span class="servico__num">02</span><span class="servico__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M8 4v16M16 4v16"/></svg></span><h3>Adaptadores e suportes</h3><p>Suportes, encaixes e adaptadores no modelo exato do que você vai usar, em airsoft ou em qualquer outro uso.</p></article>
+<article class="cartao chanfro servico reveal"><span class="servico__num">03</span><span class="servico__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><h3>Peças de reposição</h3><p>Quebrou uma peça de plástico? A gente reproduz, no mesmo encaixe e com material mais resistente.</p></article>
+<article class="cartao chanfro servico reveal"><span class="servico__num">04</span><span class="servico__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg></span><h3>Customização</h3><p>Cores, grips, tampas, nomes e marca. Para você, para presente ou para o seu time.</p></article>
+<article class="cartao chanfro servico reveal"><span class="servico__num">05</span><span class="servico__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20V9l5-5h11v16z"/><path d="M9 4v5H4M9 14h7M9 17h5"/></svg></span><h3>Peças sob medida</h3><p>Qualquer peça no formato, tamanho e material que você precisa. Uma peça única ou uma série.</p></article>
+<article class="cartao chanfro servico reveal"><span class="servico__num">06</span><span class="servico__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14.5 6.5a4 4 0 1 0 3 3L21 13l-2 2-3.5-3.5M9 15l-6 6"/></svg></span><h3>Modelagem 3D</h3><p>Não tem o arquivo? A gente mede, modela a peça no computador e mostra antes de imprimir.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao--escura" id="pronta-entrega">
+      <div class="container">
+        <header class="secao__cabecalho"><span class="secao__rotulo">02 · Pronta entrega</span><h2 class="secao__titulo">Destaques do catálogo</h2><p class="secao__texto">Peças prontas ou de produção rápida. Veja o catálogo completo com filtros e monte seu carrinho.</p></header>
+        <div class="grade" id="grade-destaques" aria-live="polite"></div>
+        <p class="catalogo__vazio" id="destaques-vazio" hidden>Nosso catálogo está sendo montado. Enquanto isso, <a href="#orcamento">peça um orçamento</a> ou chame no WhatsApp.</p>
+        <div class="destaques__acao"><a href="#catalogo" class="botao botao--contorno">Ver catálogo completo</a></div>
+      </div>
+    </section>
+
+    <section class="secao secao--escura" id="catalogo">
+      <div class="container">
+        <a href="#inicio" class="catalogo__voltar" id="voltar-inicio">← Voltar ao início</a>
+        <header class="catalogo__topo">
+          <div><span class="secao__rotulo">Catálogo</span><h2 class="secao__titulo">Todos os produtos</h2></div>
+          <label class="catalogo__ordem"><span>Ordenar por</span>
+            <select class="campo__entrada" id="ordem-catalogo" aria-label="Ordenar">
+              <option value="destaque">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome (A–Z)</option>
+            </select></label>
+        </header>
+        <nav class="setores" id="setores" aria-label="Setores do catálogo">
+          <button type="button" class="setor ativo" data-setor="">Todos <small id="qtd-todos"></small></button>
+          <button type="button" class="setor setor--airsoft" data-setor="airsoft"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Airsoft <small id="qtd-airsoft"></small></button>
+          <button type="button" class="setor" data-setor="outros">Peças 3D <small id="qtd-outros"></small></button>
+        </nav>
+        <div class="catalogo__layout">
+          <aside class="painel-filtros" id="painel-filtros" aria-label="Filtros">
+            <details class="painel-filtros__caixa" open>
+              <summary>Filtrar por</summary>
+              <div class="painel-filtros__corpo">
+                <input class="campo__entrada" id="busca-catalogo" type="search" maxlength="60" placeholder="Buscar peça..." aria-label="Buscar no catálogo">
+                <div id="filtros-loja"></div>
+                <fieldset class="filtro-grupo"><legend>Preço (R$)</legend>
+                  <div class="filtro-preco"><input class="campo__entrada" id="preco-min" type="number" min="0" inputmode="decimal" placeholder="Mín"><input class="campo__entrada" id="preco-max" type="number" min="0" inputmode="decimal" placeholder="Máx"></div></fieldset>
+                <button class="link-suave" id="limpar-filtros" type="button">Limpar filtros</button>
+              </div>
+            </details>
+          </aside>
+          <div class="catalogo__lista">
+            <p class="catalogo__contagem" id="contagem-catalogo"></p>
+            <div class="grade" id="grade-loja" aria-live="polite"></div>
+            <p class="catalogo__vazio" id="catalogo-vazio" hidden></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="onda" style="--ant:#e3e8f2;--prox:#f3eefb" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <section class="secao secao--oficina" id="oficina">
+      <div class="container oficina">
+        <div class="oficina__texto reveal">
+          <span class="secao__rotulo">03 · Nossa oficina</span>
+          <h2 class="secao__titulo">A impressora e os filamentos por trás da peça</h2>
+          <p class="secao__texto">Cada peça sai de impressão 3D por filamento (FDM), com perfil ajustado ao material e ao uso: mais camadas e preenchimento onde a peça sofre esforço, acabamento fino onde ela aparece.</p>
+          <p class="secao__texto">Trabalhamos com bobinas de filamento 1,75 mm armazenadas secas, porque umidade estraga acabamento e resistência. Antes de produzir, você recebe a indicação do material certo para o seu uso.</p>
+          <a href="#orcamento" class="botao">Pedir orçamento</a>
+        </div>
+        <ul class="oficina__lista reveal">
+          <li><strong>Impressão FDM</strong><span>Peças funcionais, suportes e adaptadores com boa precisão dimensional.</span></li>
+          <li><strong>Filamentos selecionados</strong><span>PLA+, PETG, TPU e ABS/ASA, escolhidos conforme impacto, calor e sol.</span></li>
+          <li><strong>Ajuste por peça</strong><span>Camada, preenchimento e orientação definidos para cada uso, não um perfil único.</span></li>
+          <li><strong>Sob medida</strong><span>Modelagem 3D a partir da sua réplica, medidas ou ideia.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="onda" style="--ant:#e8f0ff;--prox:#f5f7fb" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <section class="secao" id="materiais">
+      <div class="container">
+        <header class="secao__cabecalho"><span class="secao__rotulo">04 · Materiais</span><h2 class="secao__titulo">O material certo para cada peça</h2><p class="secao__texto">Impacto, calor e sol exigem o material certo. Diga como a peça será usada que a gente indica.</p></header>
+        <div class="filamentos">
+          <article class="filamento reveal" data-material="pla" style="--fil:#ff1f3d">
+            <span class="carretel carretel--foto"><img src="assets/images/material-pla.jpg" alt="Peça impressa em PLA+" width="140" height="140" loading="lazy" onerror="this.parentNode.classList.remove('carretel--foto');this.remove()"></span>
+            <div class="filamento__corpo">
+              <div class="filamento__topo"><h3>PLA+</h3><span class="material__tag">Uso geral</span></div>
+              <p>O mais fácil de trabalhar: acabamento liso e encaixe preciso.</p>
+              <p class="filamento__linha filamento__linha--bom"><b>Vai bem em</b> suportes, decoração, chaveiros e peças de uso leve.</p>
+              <p class="filamento__linha filamento__linha--evite"><b>Evite em</b> sol forte, carro fechado ou peças que levam pancada.</p>
+            </div>
+          </article>
+          <article class="filamento reveal" data-material="petg" style="--fil:#2f7bff">
+            <span class="carretel carretel--foto"><img src="assets/images/material-petg.jpg" alt="Peça impressa em PETG" width="140" height="140" loading="lazy" onerror="this.parentNode.classList.remove('carretel--foto');this.remove()"></span>
+            <div class="filamento__corpo">
+              <div class="filamento__topo"><h3>PETG</h3><span class="material__tag">Dia a dia</span></div>
+              <p>Aguenta pancada, umidade e um pouco de calor. É o que mais indicamos.</p>
+              <p class="filamento__linha filamento__linha--bom"><b>Vai bem em</b> acessórios, suportes de campo e peças que vão para a rua.</p>
+              <p class="filamento__linha filamento__linha--evite"><b>Evite em</b> calor extremo e peças que precisam dobrar.</p>
+            </div>
+          </article>
+          <article class="filamento reveal" data-material="tpu" style="--fil:#ff8a1f">
+            <span class="carretel carretel--foto"><img src="assets/images/material-tpu.jpg" alt="Peça impressa em TPU" width="140" height="140" loading="lazy" onerror="this.parentNode.classList.remove('carretel--foto');this.remove()"></span>
+            <div class="filamento__corpo">
+              <div class="filamento__topo"><h3>TPU</h3><span class="material__tag">Flexível</span></div>
+              <p>Emborrachado: dobra, amortece e volta ao lugar.</p>
+              <p class="filamento__linha filamento__linha--bom"><b>Vai bem em</b> protetores, grips, vedações e amortecedores.</p>
+              <p class="filamento__linha filamento__linha--evite"><b>Evite em</b> peças rígidas que precisam de encaixe firme.</p>
+            </div>
+          </article>
+          <article class="filamento reveal" data-material="abs" style="--fil:#14161d">
+            <span class="carretel carretel--foto"><img src="assets/images/material-abs.jpg" alt="Peça impressa em ABS e ASA" width="140" height="140" loading="lazy" onerror="this.parentNode.classList.remove('carretel--foto');this.remove()"></span>
+            <div class="filamento__corpo">
+              <div class="filamento__topo"><h3>ABS / ASA</h3><span class="material__tag">Resistente</span></div>
+              <p>Segura calor e sol sem amolecer. Para peça técnica e exposta.</p>
+              <p class="filamento__linha filamento__linha--bom"><b>Vai bem em</b> peças expostas ao sol, calor e uso pesado.</p>
+              <p class="filamento__linha filamento__linha--evite"><b>Evite em</b> peças bem pequenas e cheias de detalhe fino.</p>
+            </div>
+          </article>
+        </div>
+        <p class="materiais__ajuda">Não sabe qual escolher? <a href="#orcamento">Conta pra gente onde a peça vai ficar</a> e a gente indica o material.</p>
+        <div class="cores-materiais" aria-label="Cores disponíveis">
+          <span>Cores (em qualquer material)</span>
+          <i style="--c:#14161d" title="Preto"></i><i style="--c:#ff1f3d" title="Vermelho"></i><i style="--c:#2f7bff" title="Azul"></i><i style="--c:#ff8a1f" title="Laranja"></i>
+          <small>Preto, vermelho, azul e laranja por enquanto</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao--vivida" id="como-funciona">
+      <div class="container">
+        <header class="secao__cabecalho"><span class="secao__rotulo">05 · Passo a passo</span><h2 class="secao__titulo">Como funciona</h2></header>
+        <ol class="passos">
+<li class="passo reveal"><span class="passo__hex">01</span><h3>Você envia a ideia</h3><p>Foto da peça, modelo da réplica, medidas ou arquivo 3D. Pelo formulário ou direto no WhatsApp.</p></li>
+<li class="passo reveal"><span class="passo__hex">02</span><h3>Orçamento e prazo</h3><p>A gente analisa, sugere o melhor material e passa valor e prazo combinados.</p></li>
+<li class="passo reveal"><span class="passo__hex">03</span><h3>Impressão e acabamento</h3><p>A peça é impressa camada por camada e recebe o acabamento necessário.</p></li>
+<li class="passo reveal"><span class="passo__hex">04</span><h3>Entrega</h3><p>Retirada em mãos ou envio, combinado direto com você pelo WhatsApp.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="onda" style="--ant:#f5f7fb;--prox:#f5f7fb" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <section class="secao" id="orcamento">
+      <div class="container orcamento">
+        <div class="orcamento__texto">
+          <span class="secao__rotulo">06 · Orçamento grátis</span>
+          <h2 class="secao__titulo">Conta pra gente o que você precisa</h2>
+          <p>Conte o que você precisa; se for para airsoft, informe o modelo da réplica. O formulário abre o WhatsApp já com tudo escrito. Fotos da peça e arquivos 3D (STL, 3MF, OBJ) podem ser enviados na conversa.</p>
+          <ul class="orcamento__lista"><li>Resposta rápida com valor e prazo</li><li>Sugestão do melhor material para a sua peça</li><li>Sem compromisso: só imprime depois de você aprovar</li></ul>
+          <div class="orcamento__extra">
+            <div class="orcamento__cartao"><strong>Prefere falar direto?</strong><span>Chame no WhatsApp com a foto ou o modelo da peça.</span><a href="#" class="botao botao--contorno" data-whatsapp>Abrir WhatsApp</a></div>
+            <div class="orcamento__replicas"><span>Exemplos de modelos (airsoft)</span><ul><li>M4A1</li><li>AK</li><li>Glock 17</li><li>Hi-Capa</li><li>Outros: é só perguntar</li></ul></div>
+          </div>
+          
+        </div>
+        <div class="orcamento__caixa chanfro"><form class="formulario" id="form-orcamento" novalidate>
+          <div class="formulario__grade">
+            <label class="campo">Seu nome
+              <input class="campo__entrada" name="nome" maxlength="80" autocomplete="name" required placeholder="Como te chamamos?">
+            </label>
+            <label class="campo">Tipo de peça
+              <select class="campo__entrada" name="tipo" required>
+                <option value="">Selecione...</option>
+                <option>Peça sob medida</option>
+                <option>Airsoft: acessório / trilho / mount</option>
+                <option>Suporte / adaptador</option>
+                <option>Peça de reposição</option>
+                <option>Customização (cor, marca, grip)</option>
+                                <option>Preciso de modelagem 3D</option>
+                <option>Outro</option>
+              </select>
+            </label>
+            <label class="campo campo--largo" id="campo-replica" hidden>Modelo da réplica <small>(airsoft)</small>
+              <input class="campo__entrada" name="replica" maxlength="80" placeholder="Ex.: M4A1, Glock 17, AK, Hi-Capa...">
+            </label>
+            <label class="campo">Possíveis danos à peça
+              <select class="campo__entrada" name="danos">
+                <option>Nenhum, uso leve</option>
+                <option>Impacto ou queda</option>
+                <option>Calor</option>
+                <option>Sol e tempo</option>
+                <option>Umidade ou água</option>
+                <option>Peso ou esforço</option>
+                <option>Vários desses</option>
+                <option>Não sei</option>
+              </select>
+            </label>
+            <label class="campo">Cor
+              <input class="campo__entrada" name="cor" maxlength="40" placeholder="Preto, vermelho, azul ou laranja">
+            </label>
+            <label class="campo">Quantidade
+              <input class="campo__entrada" name="quantidade" type="number" min="1" max="9999" value="1">
+            </label>
+            <label class="campo">Medidas aproximadas
+              <input class="campo__entrada" name="medidas" maxlength="60" placeholder="Ex.: 10 x 5 x 3 cm">
+            </label>
+            <label class="campo campo--largo">Descreva a peça
+              <textarea class="campo__entrada" name="descricao" rows="3" maxlength="600" required placeholder="Para que serve, como deve ficar, detalhes importantes..."></textarea>
+            </label>
+            <label class="campo campo--largo">Link do arquivo ou referência <small>(opcional)</small>
+              <input class="campo__entrada" name="link" maxlength="200" inputmode="url" placeholder="Link do modelo, foto ou desenho">
+            </label>
+          </div>
+          <label class="lgpd"><input type="checkbox" name="lgpd" required>
+            <span>Concordo com a <a href="privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e autorizo o uso dos dados para me responder.</span></label>
+          <button type="submit" class="botao botao--primario botao--bloco">Enviar pelo WhatsApp</button>
+          <p class="formulario__erro" id="erro-orcamento" role="alert" hidden></p>
+        </form></div>
+      </div>
+    </section>
+
+    <div class="onda" style="--ant:#f5f7fb;--prox:#eef1f7" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <section class="secao secao--escura" id="duvidas">
+      <div class="container container--estreito">
+        <header class="secao__cabecalho secao__cabecalho--centro"><span class="secao__rotulo">07 · Dúvidas</span><h2 class="secao__titulo">Perguntas frequentes</h2></header>
+        <div class="faq">
+        <div class="faq__col">
+          <details class="faq__item"><summary>Quanto tempo leva para ficar pronto?</summary><p>Depende do tamanho e da quantidade. Peças pequenas costumam sair em poucos dias; o prazo exato vem junto com o orçamento.</p></details>
+          <details class="faq__item"><summary>Como sei se a peça vai encaixar?</summary><p>Mande uma foto e as medidas do local onde ela encaixa, ou a peça original. Para airsoft, informe o modelo e a marca da réplica. A gente confirma o encaixe antes de imprimir.</p></details>
+          <details class="faq__item"><summary>Preciso ter o arquivo 3D?</summary><p>Não. Se você tiver o arquivo (STL, 3MF ou OBJ), ótimo. Se não tiver, mande foto, desenho ou medidas que a gente modela a peça.</p></details>
+          <details class="faq__item"><summary>Como é calculado o valor?</summary><p>Considera o tamanho, o material, o tempo de impressão e o acabamento. Você recebe o valor antes de qualquer coisa ser impressa.</p></details>
+        </div>
+        <div class="faq__col">
+          <details class="faq__item"><summary>Vocês enviam para outros estados?</summary><p>Sim. A entrega (retirada ou envio) é combinada pelo WhatsApp junto com o pedido ou orçamento.</p></details>
+          <details class="faq__item"><summary>Quais formas de pagamento?</summary><p>Pix, dinheiro, débito, crédito à vista e crédito parcelado.</p></details>
+          <details class="faq__item"><summary>A peça aguenta o uso?</summary><p>Aguenta bem quando o material certo é escolhido. PETG e ABS/ASA são os mais indicados para campo, calor e sol. Conta como vai usar que a gente indica.</p></details>
+          <details class="faq__item"><summary>Vocês fazem peças de armas reais?</summary><p>Não. No airsoft, trabalhamos somente com acessórios e peças para réplicas. Não produzimos peças de armas reais nem itens ilegais.</p></details>
+        </div>
+      </div>
+      </div>
+    </section>
+  <div class="onda" style="--ant:#e3e8f2;--prox:#e9edf5" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    </main>
+
+  <footer class="rodape" id="contato">
+    <div class="container rodape__grade">
+      <div class="rodape__marca">
+        <span class="logo__texto logo__texto--rodape">DF<b>3D</b></span>
+        <p>Impressão 3D e modelagem sob medida, com linha especial para airsoft. Peças funcionais e pronta entrega.</p>
+      </div>
+      <div>
+        <h3 class="rodape__titulo">Navegue</h3>
+        <ul class="rodape__lista">
+          <li><a href="#servicos">O que fazemos</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#materiais">Materiais</a></li>
+          <li><a href="#orcamento">Orçamento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="rodape__titulo">Atendimento</h3>
+        <ul class="rodape__lista">
+          <li><a href="#" id="link-whatsapp-rodape" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li data-so-instagram hidden><a href="#" id="link-instagram" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li data-so-email hidden><a href="#" id="link-email">E-mail</a></li>
+          <li>Fortaleza — CE</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="rodape__titulo">Formas de pagamento</h3>
+        <ul class="pagamentos"><li>Pix</li><li>Dinheiro</li><li>Débito</li><li>Crédito à vista</li><li>Crédito parcelado</li></ul>
+      </div>
+    </div>
+    <div class="container rodape__base">
+      <span>© <span id="ano-atual"></span> DF3D. Todos os direitos reservados.</span>
+      <span class="rodape__links"><a href="privacidade.html">Política de Privacidade</a></span>
+    </div>
+  </footer>
+
+  <a class="whatsapp-flutuante" id="whatsapp-flutuante" href="#" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M20.500 3.500A11 11 0 0 0 3.300 17.200L2 22l4.900-1.300A11 11 0 1 0 20.500 3.500zM12 20a9 9 0 0 1-4.600-1.300l-.3-.2-2.900.8.8-2.800-.2-.3A9 9 0 1 1 12 20zm5-6.700c-.3-.1-1.600-.8-1.900-.9s-.5-.1-.7.1-.8.9-.9 1.100-.3.2-.6.1a7.400 7.400 0 0 1-3.700-3.200c-.3-.5.3-.5.8-1.500a.6.6 0 0 0 0-.6c-.1-.1-.7-1.600-.9-2.200s-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.4 3.700 3.700 0 0 0-1.100 2.700 6.400 6.400 0 0 0 1.300 3.400 14.700 14.700 0 0 0 5.600 5c2 .8 2.800.9 3.800.7a3.200 3.200 0 0 0 2.100-1.500 2.600 2.600 0 0 0 .2-1.500c-.1-.1-.3-.2-.6-.3z"/></svg>
+  </a>
+
+  <div class="sobreposicao" id="sobreposicao"></div>
+  <aside class="carrinho" id="carrinho" aria-label="Carrinho de compras" aria-hidden="true">
+    <div class="carrinho__topo">
+      <h2 class="carrinho__titulo">Seu carrinho</h2>
+      <button class="carrinho__fechar" data-fechar aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="carrinho__corpo">
+      <div class="carrinho__esq">
+        <div class="carrinho__lista" id="lista-carrinho"></div>
+      </div>
+      <div class="carrinho__resumo">
+        <div class="linha"><span>Subtotal</span><span id="subtotal-carrinho">R$ 0,00</span></div>
+        <p class="carrinho__nota">Entrega ou retirada combinadas no WhatsApp.</p>
+        <div class="linha linha--total"><span>Total</span><span id="total-carrinho">R$ 0,00</span></div>
+        <label class="campo" for="nome-carrinho">Seu nome <small>(opcional)</small>
+          <input class="campo__entrada" id="nome-carrinho" maxlength="80" autocomplete="name" placeholder="Como te chamamos?">
+        </label>
+        <button class="botao botao--primario botao--bloco" id="finalizar-whatsapp" type="button">Finalizar pelo WhatsApp</button>
+        <button class="link-suave" id="limpar-carrinho" type="button">Esvaziar carrinho</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="cookies" id="banner-cookies" role="dialog" aria-label="Aviso de cookies" hidden>
+    <p>Usamos cookies para melhorar sua experiência. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
+    <div class="cookies__acoes">
+      <button class="botao botao--contorno botao--pequeno" id="recusar-cookies" type="button">Recusar</button>
+      <button class="botao botao--primario botao--pequeno" id="aceitar-cookies" type="button">Aceitar</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+  <script src="assets/js/firebase-config.js" defer></script>
+  <script src="assets/js/vitrine.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/simulador.js" defer></script>
+</body>
+</html>
