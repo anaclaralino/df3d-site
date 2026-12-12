@@ -358,8 +358,18 @@
     $('recusar-cookies').addEventListener('click', () => decidir('recusado'));
   }
 
+  /** Formato do quadro das fotos (escolhido no sistema). Valor desconhecido ou "auto" mantém o visual de fábrica. */
+  function aplicarProporcaoFotos(proporcao) {
+    const raiz = document.documentElement;
+    const valido = /^\d{1,2}:\d{1,2}$/.test(String(proporcao || ''));
+    if (!valido) { raiz.removeAttribute('data-foto-proporcao'); raiz.style.removeProperty('--foto-proporcao'); return; }
+    raiz.style.setProperty('--foto-proporcao', String(proporcao).replace(':', ' / '));
+    raiz.setAttribute('data-foto-proporcao', proporcao);
+  }
+
   function aplicarConfig() {
     const c = estado.config;
+    aplicarProporcaoFotos(c.fotoProporcao);
     const numero = String(c.whatsapp).replace(/\D/g, '');
     const wa = numero ? 'https://wa.me/' + numero + '?text=' + encodeURIComponent('Olá! Vim pelo site da DF3D.') : '#';
     $('whatsapp-flutuante').href = wa;
@@ -455,7 +465,7 @@
     if (!window.Vitrine) return;
     try {
       const [config, produtos] = await Promise.all([window.Vitrine.lerConfigSite().catch(() => ({})), window.Vitrine.listarVitrine()]);
-      const permitidas = ['whatsapp', 'instagram', 'email', 'descontoPix', 'parcelas', 'aviso'];
+      const permitidas = ['whatsapp', 'instagram', 'email', 'descontoPix', 'parcelas', 'aviso', 'fotoProporcao'];
       permitidas.forEach((k) => { if (config && config[k] !== undefined && config[k] !== '') estado.config[k] = config[k]; });
       estado.produtos = produtos;
     } catch (e) { estado.produtos = []; }
