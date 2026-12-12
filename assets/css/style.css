@@ -611,3 +611,6 @@ textarea.campo__entrada{min-height:0}
 @media (max-width:480px){.entrar-botao{padding:0 12px}.entrar-botao span{font-size:.72rem}}
 .copy-painel{color:inherit;font-weight:700;padding:2px 4px;transition:color var(--transicao)}
 .copy-painel:hover{color:var(--vermelho)}
+
+/* Formato das fotos definido no sistema de vendas */
+html[data-foto-proporcao] .produto__imagem{aspect-ratio:var(--foto-proporcao) !important}
